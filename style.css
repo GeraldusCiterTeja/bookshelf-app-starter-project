@@ -1,0 +1,388 @@
+/* VARIABLE ROOT & RESET */
+:root {
+    --primary-color: #10b981;
+    --secondary-color: #059669;
+    --accent-blue: #3b82f6;
+    --accent-red: #ef4444;
+    --accent-yellow: #fcd34d;
+    --background-color: #f0f4f8;
+    --card-background: #ffffff;
+    --text-color: #212529;
+    --border-radius: 8px;
+    --shadow-elevation: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* GLOBAL & TYPOGRAPHY */
+header {
+    background-image: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 0.8rem 0;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* MAIN LAYOUT (MOBILE FIRST) */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+}
+
+section {
+    background-color: var(--card-background);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-elevation);
+}
+
+/* FORM & INPUT STYLES */
+form div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #343a40;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--border-radius);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    outline: none;
+}
+
+#bookFormIsComplete {
+    width: auto;
+    margin-left: 0.5rem;
+    transform: scale(1.1);
+    vertical-align: middle;
+    accent-color: var(--primary-color);
+}
+
+/* Search Form Layout */
+#searchBook {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+#searchBook label {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+#searchBook input[type="text"] {
+    flex-grow: 1;
+}
+
+/* BUTTON STYLES */
+button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Primary Submit Button Style */
+#bookFormSubmit, #searchSubmit {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#bookFormSubmit {
+    width: 100%;
+}
+
+#bookFormSubmit:hover, #searchSubmit:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px -3px rgb(0 0 0 / 0.15);
+}
+
+#bookFormSubmit span {
+    font-weight: 400;
+    opacity: 0.9;
+    margin-left: 0.5rem;
+    font-style: italic;
+}
+
+/* 6. BOOK LISTS & ITEMS */
+#incompleteBookList, #completeBookList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Individual Book Item Card */
+[data-testid="bookItem"] {
+    background-color: #f8fafc;
+    padding: 1.25rem;
+    border-left: 5px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+[data-testid="bookItem"]:hover {
+    border-left-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-testid="bookItem"] h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+}
+
+[data-testid="bookItem"] p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+/* Action Container */
+[data-testid="bookItem"] > div {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap; 
+}
+
+[data-testid="bookItem"] button {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    flex-grow: 1;
+    min-width: 120px;
+    box-shadow: none;
+}
+
+/* Action Button Specific Styles */
+[data-testid="bookItemIsCompleteButton"] {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+[data-testid="bookItemIsCompleteButton"]:hover {
+    background-color: #2563eb;
+}
+
+[data-testid="bookItemDeleteButton"] {
+    background-color: var(--accent-red); 
+    color: white;
+}
+
+[data-testid="bookItemDeleteButton"]:hover {
+    background-color: #dc2626;
+}
+
+[data-testid="bookItemEditButton"] {
+    background-color: var(--accent-yellow); 
+    color: var(--text-color);
+}
+
+[data-testid="bookItemEditButton"]:hover {
+    background-color: #fbbf24;
+}
+
+/* MEDIA QUERIES (RESPONSIVE LAYOUT) */
+/* Tablet Layout (>= 768px) - Mengatur agar Daftar Buku Berdampingan */
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    /* Search form tetap di atas list */
+    main > section:nth-child(2) {
+        grid-column: 1 / 3;
+    }
+    
+    /* Penempatan List */
+    main > section:nth-child(3) {
+        grid-column: 1 / 2;
+    }
+    main > section:nth-child(4) {
+        grid-column: 2 / 3;
+    }
+}
+
+/* Desktop Layout (>= 1024px) - Menerapkan Sidebar */
+@media (min-width: 1024px) {
+    /* Mencegah scrollbar muncul saat sidebar sticky digunakan */
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    
+    main {
+        /* Sidebar (kolom 1), Konten 1 (kolom 2), Konten 2 (kolom 3) */
+        grid-template-columns: 280px 1fr 1fr;
+        gap: 1rem;
+        align-items: start;
+    }
+
+    /* Section 1 (Tambah Buku Baru) - Sidebar Kiri (Sticky) */
+    main > section:nth-child(1) { 
+        grid-column: 1 / 2;
+        grid-row: 1 / span 3;
+        padding: 1rem 1.5rem;
+        
+        /* Sidebar sticky */
+        position: sticky; 
+        top: 1.5rem; 
+        height: fit-content; 
+        margin-top: 0;
+        background-color: #ffffff;
+    }
+
+    /* Section 2 (Cari Buku) - Membentang di dua kolom konten di atas */
+    main > section:nth-child(2) { 
+        grid-column: 2 / 4; 
+        grid-row: 1 / 2;
+    }
+    
+    /* Section 3 (Belum selesai dibaca) - Kolom Konten 1 */
+    main > section:nth-child(3) { 
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+    }
+    
+    /* Section 4 (Selesai dibaca) - Kolom Konten 2 */
+    main > section:nth-child(4) { 
+        grid-column: 3 / 4;
+        grid-row: 2 / 3;
+    }
+}
+
+/* Mobile Adjustments (<= 480px) */
+@media (max-width: 480px) {
+    [data-testid="bookItem"] button {
+        flex-grow: 1;
+        min-width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    [data-testid="bookItem"] > div {
+        flex-direction: column;
+    }
+    #searchBook {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #searchBook button {
+        width: 100%;
+    }
+}
+
+/* MODAL STYLES (OVERLAY) */
+.modal {
+    /* Default: Tersembunyi */
+    display: none; 
+    
+    /* Membuat melayang di viewport */
+    position: fixed; 
+    z-index: 1000; /* Nilai tinggi untuk memastikan di atas semua elemen lain */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6); /* Overlay yang lebih gelap */
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    margin: 10vh auto; /* 10% dari atas, memposisikan sedikit lebih ke atas */
+    padding: 20px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 550px;
+    box-shadow: var(--shadow-elevation);
+    position: relative; /* Diperlukan untuk penempatan tombol close */
+}
+
+/* Tombol Tutup (X) */
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--accent-red);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Styling untuk form di dalam modal */
+#editBookForm input[type="text"],
+#editBookForm input[type="number"] {
+    padding: 0.6rem;
+}
+
+.btn-save-edit {
+    background-color: var(--accent-blue);
+    color: white;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-save-edit:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+}
